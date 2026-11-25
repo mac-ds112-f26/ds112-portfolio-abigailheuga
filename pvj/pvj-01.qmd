@@ -87,14 +87,12 @@ ggplot(steps_daily, aes(x = day_of_week, y = steps)) +
   scale_y_continuous(labels = scales::label_number(scale = 0.001, suffix = "k")) +  
   labs(
     title = "Median Daily Step Counts by Day of the Week",
-    subtitle = paste("TBD"),
-    
-    ## Reword the current title ("Do I Walk More on Weekends or Weekdays?") as a full sentence answering the question then put it in the subtitle as a takeaway message.
-    
+    subtitle = paste("I tend to walk more on weekdays in comparison to weekends, with Fridays being my highest average 
+number of steps."),
     x = NULL,
     y = NULL,
     fill = "Day Type",
-    caption = paste("Author: Abigail Heuga | Data Source: Personal Apple Health export", "| Dates :", format(start_date, "%b %d, %Y"), "–", format(end_date, "%b %d, %Y")),
+    caption = paste("Author: Abigail Heuga | Data Source: Personal Apple Health export", "| Dates:", format(start_date, "%b %d, %Y"), "–", format(end_date, "%b %d, %Y")),
     alt = "Boxplots comparing daily step counts by day of the week from January 15, 2018, to October 27, 2026. Median steps are 3,133 on Monday, 3,256 on Tuesday, 3,279 on Wednesday, 3,446 on Thursday, 3,996 on Friday, 2,786 on Saturday, and 2,293 on Sunday. Weekday step counts are generally higher than weekend step counts, with Friday having the highest median and Sunday the lowest."
   ) +
   theme_minimal() +
