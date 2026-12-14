@@ -1,5 +1,17 @@
 ---
-title: "Extra Sample 1"
+title: "Exams"
 ---
 
-Add content here
+```{r}
+library(lubridate)
+
+# Convert local time to UTC
+time <- ymd_hms("2026-07-15 12:00:00",
+                tz = "America/Los_Angeles")
+
+# Display converted time
+with_tz(time, "UTC")
+```
+
+
+
