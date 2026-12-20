@@ -1,5 +1,204 @@
 ---
-title: "Extra Sample 2"
+title: "Tidy Tuesday Practice"
 ---
 
-Add content here
+```{r}
+# Using R
+# Option 2: Read directly from GitHub
+
+ai_salary_majors <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-10-20/ai_salary_majors.csv')
+major_occupations <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-10-20/major_occupations.csv')
+```
+
+```{r}
+install.packages(c("tidyverse", "tidytuesdayR", "scales"))
+
+library(tidyverse)
+library(tidytuesdayR)
+library(scales)
+library(ggplot2)
+
+my_theme <- theme_minimal(base_size = 11) +
+  theme(
+    plot.title = element_text(
+      size = 15,
+      face = "bold",
+      hjust = 0.5
+    ),
+    plot.subtitle = element_text(
+      size = 11,
+      hjust = 0.5
+    ),
+    axis.title = element_text(size = 11),
+    axis.text = element_text(size = 9),
+    legend.title = element_text(size = 9),
+    legend.text = element_text(size = 8),
+    plot.caption = element_text(size = 8),
+    plot.margin = margin(15, 15, 15, 15)
+  )
+```
+
+```{r}
+glimpse(ai_salary_majors)
+
+summary(ai_salary_majors)
+
+glimpse(major_occupations)
+```
+
+
+
+```{r}
+ggplot(ai_salary_majors,
+       aes(x = median_starting_salary)) +
+  geom_histogram(
+    bins = 25,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  scale_x_continuous(
+    labels = dollar_format()
+  ) +
+  labs(
+    title = "Distribution of Starting Salaries by College Major",
+    x = "Median Starting Salary",
+    y = "Number of College Majors",
+    caption = "Source: TidyTuesday, October 20, 2026",
+    fig.cap = "Distribution of median earnings one year after graduation across 285 college majors.",
+    fig.alt = "Histogram showing the frequency distribution of median starting salaries across college majors."
+  ) +
+  theme_minimal()
+```
+
+
+
+```{r}
+ggplot(ai_salary_majors,
+       aes(x = ai_exposure,
+           y = median_starting_salary)) +
+  geom_point(
+    aes(color = broad_field_short),
+    alpha = 0.7
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE,
+    color = "black",
+    linetype = "dashed"
+  ) +
+  scale_y_continuous(
+    labels = dollar_format()
+  ) +
+  labs(
+    title = "AI Exposure vs. Starting Salary by College Major",
+    x = "AI Occupational Exposure Score",
+    y = "Median Starting Salary",
+    color = "Broad Academic Field",
+    caption = "Source: TidyTuesday, October 20, 2026",
+    fig.cap = "Relationship between AI occupational exposure and median starting salaries across college majors.",
+    fig.alt = "Scatterplot comparing AI exposure scores and starting salaries, with points colored by broad academic field and a linear trend line."
+  ) +
+  theme_minimal()
+```
+
+
+
+```{r}
+ggplot(ai_salary_majors,
+       aes(x = reorder(
+         broad_field_short,
+         median_starting_salary,
+         FUN = median
+       ),
+       y = median_starting_salary,
+       fill = broad_field_short)) +
+  geom_boxplot(show.legend = FALSE) +
+  coord_flip() +
+  scale_y_continuous(
+    labels = dollar_format()
+  ) +
+  scale_fill_viridis_d() +
+  labs(
+    title = "Starting Salary Distributions Across Academic Fields",
+    x = "Academic Field",
+    y = "Median Starting Salary",
+    caption = "Source: TidyTuesday, October 20, 2026",
+    fig.cap = "Distribution of major-level starting salaries within each broad academic field.",
+    fig.alt = "Horizontal boxplots comparing median starting salaries across broad academic fields."
+  ) +
+  theme_minimal()
+```
+
+
+
+```{r}
+top_majors <- ai_salary_majors %>%
+  slice_max(
+    median_starting_salary,
+    n = 15,
+    with_ties = FALSE
+  )
+
+ggplot(top_majors,
+       aes(x = reorder(
+         field_of_study,
+         median_starting_salary
+       ),
+       y = median_starting_salary)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  scale_y_continuous(
+    labels = dollar_format()
+  ) +
+  labs(
+    title = "15 Highest-Paying College Majors",
+    x = "College Major",
+    y = "Median Starting Salary",
+    caption = "Source: TidyTuesday, October 20, 2026",
+    fig.cap = "The 15 college majors with the highest median earnings one year after graduation.",
+    fig.alt = "Horizontal bar chart ranking the 15 highest-paying college majors by median starting salary."
+  ) +
+  theme_minimal()
+```
+
+
+
+```{r}
+ggplot(ai_salary_majors,
+       aes(x = median_starting_salary,
+           y = median_salary_4yr)) +
+  geom_point(
+    color = "steelblue",
+    alpha = 0.7
+  ) +
+  geom_abline(
+    slope = 1,
+    intercept = 0,
+    linetype = "dashed",
+    color = "red"
+  ) +
+  scale_x_continuous(
+    labels = dollar_format()
+  ) +
+  scale_y_continuous(
+    labels = dollar_format()
+  ) +
+  labs(
+    title = "Starting Salaries vs. Earnings Four Years After Graduation",
+    x = "Median Salary One Year After Graduation",
+    y = "Median Salary Four Years After Graduation",
+    caption = "Source: TidyTuesday, October 20, 2026",
+    fig.cap = "Comparison of median earnings one year and four years after graduation across college majors.",
+    fig.alt = "Scatterplot comparing one-year and four-year median earnings, with a dashed reference line representing equal earnings."
+  ) +
+  theme_minimal()
+```
+
+
+
+
+
+
+
+
+
